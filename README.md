@@ -2,7 +2,7 @@
 
 A lightweight, browser-based evaluation and strategy tool built to help international applicants check their academic eligibility, compare tracks, and spot profile gaps for the **Global Korea Scholarship (GKS)**.
 
-**Live Demo:** (https://api.netlify.com/api/v1/badges/83013d5a-e61e-4773-97f8-bf1e5338bf8d/deploy-status)](https://app.netlify.com/projects/gks-guide/deploys) 
+**Live Demo:** https://gks-guide.netlify.app/
 
 ---
 

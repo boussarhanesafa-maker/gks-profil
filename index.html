@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIIED GKS — Personalized Admissions Dossier &amp; Scholaro-Appendix A Matrix</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+          colors: {
+            alabaster: '#F5F5F4',
+            stone: '#EAEAE8',
+            ink: '#0A0A0A',
+            muted: '#57534E',
+            rule: '#D6D3D1',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      border-radius: 0px !important;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fine Monograph Paper Grain & Hairline Rules */
+    .monograph-header-bg {
+      background-color: #F5F5F4;
+      background-image: radial-gradient(#0A0A0A 0.45px, transparent 0.45px);
+      background-size: 16px 16px;
+    }
+
+    /* Tabular Figures for Crisp Alignment */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Range Input */
+    input[type="range"].editorial-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 1px;
+      background: #0A0A0A;
+      outline: none;
+    }
+    input[type="range"].editorial-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background: #0A0A0A;
+      border: 2px solid #FFFFFF;
+      outline: 1px solid #0A0A0A;
+      cursor: pointer;
+    }
+    input[type="range"].editorial-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      background: #0A0A0A;
+      border: 2px solid #FFFFFF;
+      outline: 1px solid #0A0A0A;
+      cursor: pointer;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-ink bg-white selection:bg-ink selection:text-white">
+
+  <!-- ==================== MONOGRAPH TOP BAR ==================== -->
+  <header class="border-b border-ink bg-white sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2.5 h-2.5 bg-ink"></span>
+        <span class="font-mono text-xs font-bold tracking-widest uppercase">
+          GKS // ADMISSIONS MONOGRAPH
+        </span>
+        <span class="hidden md:inline-block font-mono text-[11px] text-muted border-l border-rule pl-3">
+          SCHOLARO-TO-NIIED APPENDIX A DIAGNOSTIC &amp; GLOBAL INDEX
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="loadMoroccanSample()"
+          class="px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider border border-ink bg-alabaster hover:bg-ink hover:text-white transition"
+        >
+          Sample: /20 CS Applicant
+        </button>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="hidden sm:inline-block px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider border border-ink bg-white hover:bg-alabaster transition"
+        >
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== EDITORIAL MASTHEAD ==================== -->
+  <section class="monograph-header-bg border-b border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+      <div class="bg-white border border-ink p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-3">
+            EDITION 2026–2030 &bull; INTERNATIONAL SCHOLARSHIP EVALUATION DOSSIER
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.02] tracking-tight">
+            Global Korea Scholarship <span class="italic">Candidacy Audit</span> &amp; Field Guide
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-neutral-700 max-w-2xl leading-relaxed">
+            Built to eliminate grade-conversion myths: international scales (<span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 border border-rule">/20 LMD</span>, <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 border border-rule">/10 CGPA</span>, <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 border border-rule">1.0–5.0 DE</span>, <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 border border-rule">UK Honours</span>) are mapped through <strong>Scholaro/WES 4.0 equivalents first</strong>, then cross-referenced against NIIED’s official 21-band Appendix A table.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-ink pt-5 lg:pt-0 lg:pl-7 space-y-3">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-muted">
+            ACTIVE DOSSIER SUBJECT
+          </div>
+          <div id="masthead-applicant-name" class="font-serif text-3xl text-ink leading-none">
+            Prospective Scholar
+          </div>
+          <div id="masthead-applicant-meta" class="font-mono text-xs text-neutral-700">
+            GKS-G &bull; STEM / CS &amp; AI &bull; MOROCCO
+          </div>
+          <div class="pt-2 border-t border-rule font-mono text-[11px] text-muted">
+            NIIED Floor: <strong>2.64 / 4.00</strong> (Band 21 = 80%) or <strong>Top 20% Rank</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION NAVIGATION ==================== -->
+  <nav class="border-b border-ink bg-alabaster sticky top-14 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex overflow-x-auto">
+      <button
+        id="tab-btn-audit"
+        onclick="switchTab('audit')"
+        class="px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider border-r border-ink bg-ink text-white whitespace-nowrap transition"
+      >
+        I. Personalized Audit
+      </button>
+      <button
+        id="tab-btn-appendix"
+        onclick="switchTab('appendix')"
+        class="px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider border-r border-ink bg-alabaster text-ink hover:bg-white whitespace-nowrap transition"
+      >
+        II. Scholaro &amp; Appendix A Matrix
+      </button>
+      <button
+        id="tab-btn-strategy"
+        onclick="switchTab('strategy')"
+        class="px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider border-r border-ink bg-alabaster text-ink hover:bg-white whitespace-nowrap transition"
+      >
+        III. Type A/B &amp; Lab Outreach
+      </button>
+      <button
+        id="tab-btn-resources"
+        onclick="switchTab('resources')"
+        class="px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider border-r border-ink bg-alabaster text-ink hover:bg-white whitespace-nowrap transition"
+      >
+        IV. Official &amp; Community Index
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+
+    <!-- =================================================================== -->
+    <!-- SECTION I: PERSONALIZED CANDIDACY AUDIT & RECOVERY PLAN             -->
+    <!-- =================================================================== -->
+    <section id="panel-audit" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT 7 COLUMNS: INPUT DOSSIER -->
+      <div class="lg:col-span-7 space-y-8">
+
+        <!-- 01. PERSONALIZATION & IDENTITY -->
+        <div class="border border-ink bg-white">
+          <div class="px-5 py-3 border-b border-ink bg-alabaster flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">01 / CANDIDATE IDENTITY &amp; STAGE</span>
+            <span class="font-mono text-[11px] text-muted">TAILORS YOUR REPORT</span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inp-name" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  Your Name or Alias
+                </label>
+                <input
+                  id="inp-name"
+                  type="text"
+                  value="Prospective Scholar"
+                  placeholder="Enter your name..."
+                  oninput="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none focus:bg-alabaster"
+                />
+              </div>
+
+              <div>
+                <label for="inp-stage" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  Current Academic Stage
+                </label>
+                <select
+                  id="inp-stage"
+                  onchange="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="early" selected>Early Undergrad (Year 1–2 / S1–S4 — Long Runway)</option>
+                  <option value="final">Final Year Student (PFE / Senior Thesis — Applying Soon)</option>
+                  <option value="graduated">Already Graduated (Working / Gap Year Applicant)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="inp-degree" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  GKS Track
+                </label>
+                <select
+                  id="inp-degree"
+                  onchange="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="GKS-G" selected>GKS-G (Master's / PhD)</option>
+                  <option value="GKS-U">GKS-U (Undergraduate)</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="inp-field" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  Intended Academic Discipline
+                </label>
+                <select
+                  id="inp-field"
+                  onchange="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="stem" selected>Computer Science / AI / Engineering / Natural Sciences (+5% STEM Priority)</option>
+                  <option value="social">Business / Economics / International Relations / Law</option>
+                  <option value="humanities">Humanities / Korean Studies / Education / Media</option>
+                  <option value="arts">Arts / Design / Sports / Architecture</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Country Search & Authentication Intelligence -->
+            <div class="pt-2 border-t border-rule">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                <div>
+                  <label for="inp-country-filter" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                    Citizenship Country (180+ Invited Nations)
+                  </label>
+                  <input
+                    id="inp-country-filter"
+                    type="text"
+                    placeholder="Filter countries (e.g., Morocco, India, Egypt)..."
+                    oninput="filterCountryDropdown()"
+                    class="w-full border border-ink bg-alabaster px-3 py-2 font-mono text-xs outline-none mb-1.5"
+                  />
+                  <select
+                    id="inp-country"
+                    onchange="runAudit()"
+                    class="w-full border border-ink bg-white px-3 py-2 text-sm font-medium outline-none"
+                  ></select>
+                </div>
+
+                <div class="border border-ink bg-alabaster p-3.5 text-xs space-y-1.5">
+                  <div class="flex justify-between font-mono text-[11px]">
+                    <span class="text-muted">DOC AUTH:</span>
+                    <span id="out-auth-mode" class="font-bold text-ink">HAGUE APOSTILLE</span>
+                  </div>
+                  <div class="flex justify-between font-mono text-[11px]">
+                    <span class="text-muted">QUOTA POOL:</span>
+                    <span id="out-quota-mode" class="font-bold text-ink">MODERATE POOL</span>
+                  </div>
+                  <p id="out-auth-note" class="text-[11px] text-neutral-700 pt-1 border-t border-rule">
+                    Apostille required on diploma, transcripts &amp; citizenship documents.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02. SCHOLARO-CALIBRATED GPA & NIIED APPENDIX A -->
+        <div class="border border-ink bg-white">
+          <div class="px-5 py-3 border-b border-ink bg-alabaster flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">02 / ACADEMIC GRADE &amp; SCHOLARO &rarr; APPENDIX A BRIDGE</span>
+            <span id="academic-gate-pill" class="font-mono text-[11px] font-bold px-2 py-0.5 bg-ink text-white">
+              ELIGIBLE
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inp-scale" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  Home Institution Grading Scale
+                </label>
+                <select
+                  id="inp-scale"
+                  onchange="handleScaleChange()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="20" selected>20-Point Scale (0–20 | Morocco, France, Tunisia, Algeria, Iran)</option>
+                  <option value="10">10-Point CGPA (0–10 | India, Spain, Netherlands, Mexico, Vietnam)</option>
+                  <option value="4.0">4.0 GPA Scale (Direct NIIED Appendix A)</option>
+                  <option value="4.3">4.3 GPA Scale (Direct NIIED Appendix A)</option>
+                  <option value="4.5">4.5 GPA Scale (Direct NIIED Appendix A)</option>
+                  <option value="5.0">5.0 GPA Scale (Direct NIIED Appendix A)</option>
+                  <option value="100">100-Point Percentage Scale (Direct NIIED Appendix A)</option>
+                  <option value="german">German Inverted Scale (1.0 Best – 5.0 Fail)</option>
+                  <option value="uk">UK Honours Classification (1st / 2:1 / 2:2)</option>
+                </select>
+              </div>
+
+              <!-- Numeric Grade Input -->
+              <div id="box-numeric-grade">
+                <label for="inp-grade" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  Cumulative Average (<span id="lbl-scale-hint">0.00 – 20.00</span>)
+                </label>
+                <input
+                  id="inp-grade"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  max="20"
+                  value="13.20"
+                  oninput="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 font-mono text-sm font-bold tabular outline-none"
+                />
+              </div>
+
+              <!-- UK Honours Select -->
+              <div id="box-uk-grade" class="hidden">
+                <label for="inp-uk" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  UK Degree Classification
+                </label>
+                <select
+                  id="inp-uk"
+                  onchange="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="4.00">First-Class Honours (1st) &rarr; 4.00 / 4.0 (100%)</option>
+                  <option value="3.50" selected>Upper Second-Class (2:1) &rarr; 3.50 / 4.0 (90%)</option>
+                  <option value="2.85">Lower Second-Class (2:2) &rarr; 2.85 / 4.0 (82%)</option>
+                  <option value="2.20">Third-Class Honours (3rd) &rarr; 2.20 / 4.0 (Below Floor)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Two-Stage Conversion Readout (Step 1: Scholaro 4.0 -> Step 2: NIIED Appendix A) -->
+            <div class="border border-ink bg-alabaster p-4">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted mb-2.5">
+                TWO-STAGE CONVERSION PIPELINE (SCHOLARO/WES &rarr; NIIED APPENDIX A)
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center">
+                <div class="bg-white border border-rule p-2.5">
+                  <span class="font-mono text-[10px] text-muted block">STAGE 1: 4.0 EQUIV</span>
+                  <span id="res-40-gpa" class="font-mono text-base font-bold text-ink tabular mt-0.5 block">3.30 / 4.0</span>
+                </div>
+                <div class="bg-white border border-rule p-2.5">
+                  <span class="font-mono text-[10px] text-muted block">STAGE 2: NIIED BAND</span>
+                  <span id="res-niied-band" class="font-mono text-base font-bold text-ink tabular mt-0.5 block">Band #14</span>
+                </div>
+                <div class="bg-white border border-rule p-2.5">
+                  <span class="font-mono text-[10px] text-muted block">NIIED 100-PT SCORE</span>
+                  <span id="res-niied-pct" class="font-mono text-base font-bold text-ink tabular mt-0.5 block">87%</span>
+                </div>
+                <div class="bg-white border border-rule p-2.5">
+                  <span class="font-mono text-[10px] text-muted block">MENTION / STANDING</span>
+                  <span id="res-mention" class="font-mono text-xs font-bold text-ink mt-1 block">Assez Bien</span>
+                </div>
+              </div>
+              <p id="res-conversion-note" class="text-[11px] text-neutral-700 mt-3 leading-relaxed">
+                On the French/Moroccan /20 scale, 12.0–13.99 (Mention Assez Bien) converts via Scholaro/WES to 3.00–3.49/4.0, placing you comfortably inside NIIED Bands #12–#17 (84%–89%)—well above the 2.64/4.0 (80%) floor.
+              </p>
+            </div>
+
+            <!-- Top 20% Class Rank Override -->
+            <label class="flex items-start gap-3 p-3.5 border border-ink bg-white hover:bg-alabaster cursor-pointer transition">
+              <input id="inp-top20" type="checkbox" onchange="runAudit()" class="mt-0.5 w-4 h-4 accent-ink" />
+              <div class="text-xs">
+                <span class="font-bold text-ink">Official Top 20% Class Rank Certificate Available</span>
+                <p class="text-neutral-600 mt-0.5">
+                  If your converted GPA falls below 2.64/4.0 (80%), NIIED accepts an official stamped university letter confirming you ranked within the <strong>Top 20%</strong> of your graduating cohort.
+                </p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 03. LANGUAGES, BONUS POINTS & 5-SLOT PORTFOLIO -->
+        <div class="border border-ink bg-white">
+          <div class="px-5 py-3 border-b border-ink bg-alabaster flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">03 / LANGUAGES, BONUSES &amp; 5-SLOT EVIDENCE CAP</span>
+            <span class="font-mono text-[11px] text-muted">NIIED SCORING LEVERS</span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inp-topik" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  Korean Proficiency (TOPIK)
+                </label>
+                <select
+                  id="inp-topik"
+                  onchange="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="0" selected>None / Self-Studying Hangul</option>
+                  <option value="1">TOPIK I — Level 1</option>
+                  <option value="2">TOPIK I — Level 2</option>
+                  <option value="3">TOPIK II — Level 3 (+10% Statutory Bonus)</option>
+                  <option value="4">TOPIK II — Level 4 (+10% Statutory Bonus)</option>
+                  <option value="5">TOPIK II — Level 5 (Exempts 1-Yr Language School)</option>
+                  <option value="6">TOPIK II — Level 6 (Exempts 1-Yr Language School)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inp-eng" class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1.5">
+                  English Proficiency Certificate
+                </label>
+                <select
+                  id="inp-eng"
+                  onchange="runAudit()"
+                  class="w-full border border-ink bg-white px-3 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="none">No Certificate Yet</option>
+                  <option value="moi" selected>Medium of Instruction (MOI) Letter</option>
+                  <option value="mid">IELTS 6.0–6.5 / TOEFL iBT 80–94 / TOEIC 750+</option>
+                  <option value="high">IELTS 7.0+ / TOEFL iBT 95+ / TOEIC 850+</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 5-Slot Slider -->
+            <div class="border-t border-rule pt-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="inp-slots" class="font-mono text-[11px] font-bold uppercase text-neutral-700">
+                  Filled NIIED Optional Supporting Slots (Strict Max 5)
+                </label>
+                <span id="out-slots-label" class="font-mono text-xs font-bold px-2 py-0.5 border border-ink bg-alabaster tabular">
+                  2 / 5 SLOTS
+                </span>
+              </div>
+              <input
+                id="inp-slots"
+                type="range"
+                min="0"
+                max="5"
+                value="2"
+                oninput="runAudit()"
+                class="editorial-range"
+              />
+              <div class="flex justify-between font-mono text-[10px] text-muted mt-1">
+                <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 (OPTIMAL)</span>
+              </div>
+            </div>
+
+            <!-- Qualitative Proof Checkboxes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <label class="flex items-start gap-2.5 p-3 border border-ink hover:bg-alabaster cursor-pointer transition">
+                <input id="chk-portfolio" type="checkbox" checked onchange="runAudit()" class="mt-0.5 w-4 h-4 accent-ink" />
+                <div class="text-xs">
+                  <span class="font-bold text-ink">Technical Portfolio / GitHub / Publications</span>
+                  <p class="text-neutral-600 mt-0.5">Deployed projects, open-source code, or research work.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-3 border border-ink hover:bg-alabaster cursor-pointer transition">
+                <input id="chk-volunteer" type="checkbox" checked onchange="runAudit()" class="mt-0.5 w-4 h-4 accent-ink" />
+                <div class="text-xs">
+                  <span class="font-bold text-ink">Verified Volunteering / Community Leadership</span>
+                  <p class="text-neutral-600 mt-0.5">NGO service, shelter builds, or student leadership.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-3 border border-ink hover:bg-alabaster cursor-pointer transition">
+                <input id="chk-advisor" type="checkbox" onchange="runAudit()" class="mt-0.5 w-4 h-4 accent-ink" />
+                <div class="text-xs">
+                  <span class="font-bold text-ink">Korean Professor Reply / Pre-Acceptance</span>
+                  <p class="text-neutral-600 mt-0.5">Positive lab supervision response (major GKS-G boost).</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-3 border border-ink hover:bg-alabaster cursor-pointer transition">
+                <input id="chk-typeb" type="checkbox" checked onchange="runAudit()" class="mt-0.5 w-4 h-4 accent-ink" />
+                <div class="text-xs">
+                  <span class="font-bold text-ink">Open to Type B Regional / R-GKS Universities</span>
+                  <p class="text-neutral-600 mt-0.5">Includes KAIST, POSTECH, UNIST, Kyungpook &amp; Pusan.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT 5 COLUMNS: PERSONALIZED DIAGNOSTIC VERDICT & ACTION PLAN -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+        <div class="border-2 border-ink bg-white">
+          <div class="px-5 py-3 bg-ink text-white flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">PERSONALIZED AUDIT VERDICT</span>
+            <span id="dossier-code" class="font-mono text-[11px] text-neutral-300">GKS-G // STEM</span>
+          </div>
+
+          <!-- Score & Headline -->
+          <div class="p-6 border-b border-ink">
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-muted">
+                  READINESS INDEX
+                </div>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                  <span id="out-total-score" class="font-serif text-6xl text-ink tabular leading-none">74</span>
+                  <span class="font-mono text-sm text-muted">/ 100</span>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <div id="out-tier-badge" class="inline-block font-mono text-[11px] font-bold px-2.5 py-1 border border-ink bg-alabaster text-ink">
+                  STRONG CONTENDER
+                </div>
+                <div id="out-stage-tag" class="font-mono text-[10px] text-muted mt-1.5">
+                  EARLY UNDERGRAD RUNWAY
+                </div>
+              </div>
+            </div>
+
+            <p id="out-personal-summary" class="mt-4 text-xs sm:text-sm text-neutral-800 leading-relaxed border-t border-rule pt-3.5">
+              Prospective Scholar, your /20 academic standing converts above NIIED’s minimum floor. Because you are in your early undergraduate years, you have time to turn a good profile into an undeniable Type A/B dossier.
+            </p>
+          </div>
+
+          <!-- 4 Pillar Metrics -->
+          <div class="p-5 border-b border-ink space-y-3">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+              FOUR-PILLAR BREAKDOWN
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span>01. Academics (Scholaro &rarr; Appendix A)</span>
+                <span id="p-txt-1" class="tabular font-bold">0/35</span>
+              </div>
+              <div class="w-full h-1.5 bg-stone">
+                <div id="p-bar-1" class="h-full bg-ink transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span>02. Language Leverage (TOPIK + English)</span>
+                <span id="p-txt-2" class="tabular font-bold">0/25</span>
+              </div>
+              <div class="w-full h-1.5 bg-stone">
+                <div id="p-bar-2" class="h-full bg-ink transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span>03. 5-Slot Evidence &amp; Practical Proof</span>
+                <span id="p-txt-3" class="tabular font-bold">0/25</span>
+              </div>
+              <div class="w-full h-1.5 bg-stone">
+                <div id="p-bar-3" class="h-full bg-ink transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span>04. Track Strategy &amp; Lab Alignment</span>
+                <span id="p-txt-4" class="tabular font-bold">0/15</span>
+              </div>
+              <div class="w-full h-1.5 bg-stone">
+                <div id="p-bar-4" class="h-full bg-ink transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommended Track -->
+          <div class="p-5 border-b border-ink bg-alabaster">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-muted mb-1">
+              OPTIMAL SUBMISSION TRACK
+            </div>
+            <div id="out-track-title" class="font-serif text-xl text-ink leading-snug">
+              Embassy Track (2 Type A + 1 Type B) or R-GKS STEM
+            </div>
+            <p id="out-track-desc" class="text-xs text-neutral-700 mt-1 leading-relaxed">
+              Openness to Type B regional universities unlocks dedicated science &amp; engineering quotas with higher selection odds.
+            </p>
+          </div>
+
+          <!-- Tailored Recovery & Upgrade Plan -->
+          <div class="p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
+                YOUR PERSONALIZED ACTION &amp; RECOVERY PLAN
+              </span>
+              <span id="out-fix-count" class="font-mono text-[10px] px-1.5 py-0.5 border border-ink bg-alabaster">
+                3 STEPS
+              </span>
+            </div>
+
+            <div id="out-action-plan" class="space-y-2.5 text-xs leading-relaxed"></div>
+
+            <div class="pt-2 no-print">
+              <button
+                id="btn-copy-summary"
+                type="button"
+                onclick="copySummaryText()"
+                class="w-full py-3 px-4 bg-ink hover:bg-neutral-800 text-white font-mono text-xs font-bold uppercase tracking-wider transition"
+              >
+                Copy Personalized Dossier Summary
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION II: SCHOLARO BRIDGE & OFFICIAL 21-BAND APPENDIX A TABLE     -->
+    <!-- =================================================================== -->
+    <section id="panel-appendix" class="hidden space-y-8">
+      <div class="border border-ink bg-alabaster p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-muted">
+            OFFICIAL REFERENCE // NIIED APPENDIX A &amp; SCHOLARO EQUIVALENTS
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">
+            Why <span class="italic">12.5–13.5 / 20</span> Clears the 2.64 / 4.00 Floor
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-700 mt-2 leading-relaxed">
+            A common mistake is multiplying a <span class="font-mono">/20</span> grade by 5 (which wrongly claims 16/20 is required for 80%). NIIED’s table below only applies directly to <strong>4.0, 4.3, 4.5, 5.0, and 100-point</strong> scales. When your transcript uses <strong>/20 (LMD)</strong>, <strong>/10 (CGPA)</strong>, or <strong>UK Honours</strong>, you convert to the <strong>4.0 scale</strong> via Scholaro/WES (authenticated by your university) first, and then read across the corresponding row below.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 border border-ink bg-white p-4">
+          <div class="font-mono text-[10px] font-bold uppercase text-muted mb-2">
+            FRENCH / MOROCCAN /20 REFERENCE KEY
+          </div>
+          <ul class="font-mono text-xs space-y-1.5 text-ink">
+            <li class="flex justify-between border-b border-rule pb-1">
+              <span>16.00 – 20.00 (Très Bien)</span>
+              <strong>3.85 – 4.00</strong>
+            </li>
+            <li class="flex justify-between border-b border-rule pb-1">
+              <span>14.00 – 15.99 (Bien)</span>
+              <strong>3.50 – 3.84</strong>
+            </li>
+            <li class="flex justify-between border-b border-rule pb-1">
+              <span>12.00 – 13.99 (Assez Bien)</span>
+              <strong>3.00 – 3.49</strong>
+            </li>
+            <li class="flex justify-between">
+              <span>11.00 – 11.99 (Passable+)</span>
+              <strong>2.65 – 2.99</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 21-Band Table -->
+      <div class="border border-ink bg-white overflow-x-auto">
+        <table class="w-full text-left border-collapse font-mono text-xs tabular">
+          <thead>
+            <tr class="bg-ink text-white border-b border-ink">
+              <th class="p-3.5">BAND</th>
+              <th class="p-3.5">4.0 SCALE</th>
+              <th class="p-3.5">4.3 SCALE</th>
+              <th class="p-3.5">4.5 SCALE</th>
+              <th class="p-3.5">5.0 SCALE</th>
+              <th class="p-3.5">100-PT</th>
+              <th class="p-3.5">/20 LMD EQUIV</th>
+              <th class="p-3.5">STANDING</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-appendix" class="divide-y divide-rule"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION III: TYPE A / TYPE B UNIVERSITIES & LAB OUTREACH            -->
+    <!-- =================================================================== -->
+    <section id="panel-strategy" class="hidden space-y-8">
+      <div class="border border-ink bg-alabaster p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-muted">
+            INSTITUTIONAL CLASSIFICATION
+          </div>
+          <h2 class="font-serif text-3xl text-ink mt-1">
+            Type A (Capital Region) vs. Type B (Regional / R-GKS)
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-700 mt-1 max-w-2xl">
+            In the Embassy Track, you may choose up to 3 universities: <strong>maximum 2 Type A</strong> and <strong>at least 1 Type B</strong>. Note that top science institutes like <strong>KAIST, POSTECH, and UNIST</strong> are located outside Seoul and classify as <strong>Type B</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setUnivFilter('ALL')" id="uf-ALL" class="px-3.5 py-2 font-mono text-xs font-bold border border-ink bg-ink text-white">ALL (12)</button>
+          <button onclick="setUnivFilter('Type A')" id="uf-Type A" class="px-3.5 py-2 font-mono text-xs font-bold border border-ink bg-white text-ink hover:bg-alabaster">TYPE A</button>
+          <button onclick="setUnivFilter('Type B')" id="uf-Type B" class="px-3.5 py-2 font-mono text-xs font-bold border border-ink bg-white text-ink hover:bg-alabaster">TYPE B</button>
+        </div>
+      </div>
+
+      <div id="grid-universities" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Personalized Professor Cold-Email Generator -->
+      <div class="border-2 border-ink bg-white">
+        <div class="px-5 py-3.5 bg-ink text-white flex items-center justify-between">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider">GRADUATE LEVER // PERSONALIZED LAB INQUIRY GENERATOR</span>
+          <span class="font-mono text-[11px] text-neutral-300">SYNCED WITH YOUR NAME &amp; COUNTRY</span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-3">
+            <div>
+              <label class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1">Professor &amp; Department</label>
+              <input id="mail-prof" type="text" value="Prof. Lee Sang-hoon (KAIST School of Computing)" oninput="updateColdEmail()" class="w-full border border-ink px-3 py-2 font-mono text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1">Research Topic / Lab Focus</label>
+              <input id="mail-topic" type="text" value="Low-Resource Multilingual NLP & Efficient Edge AI" oninput="updateColdEmail()" class="w-full border border-ink px-3 py-2 font-mono text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] font-bold uppercase text-neutral-700 mb-1">Your Technical / Academic Highlights</label>
+              <input id="mail-highlights" type="text" value="B.Sc. Computer Science coursework (C, Python, Architecture), GitHub web/AI projects, and bilingual community builds" oninput="updateColdEmail()" class="w-full border border-ink px-3 py-2 font-mono text-xs outline-none" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <label class="block font-mono text-[11px] font-bold uppercase text-neutral-700">READY-TO-SEND EMAIL DRAFT</label>
+            <textarea id="mail-body" rows="10" class="w-full border border-ink bg-alabaster p-3.5 font-mono text-xs leading-relaxed outline-none"></textarea>
+            <div class="flex justify-end">
+              <button
+                id="btn-copy-mail"
+                type="button"
+                onclick="copyColdEmail()"
+                class="px-5 py-2.5 bg-ink hover:bg-neutral-800 text-white font-mono text-xs font-bold uppercase tracking-wider transition"
+              >
+                Copy Email Draft
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION IV: DIVERSE OFFICIAL & COMMUNITY RESOURCE DIRECTORY         -->
+    <!-- =================================================================== -->
+    <section id="panel-resources" class="hidden space-y-8">
+      <div class="border border-ink bg-alabaster p-6 sm:p-8">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-muted">
+          VERIFIED KNOWLEDGE INDEX // WHERE TO FIND MORE INFORMATION
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">
+          Official Portals, Grade Converters &amp; Global Applicant Communities
+        </h2>
+        <p class="text-xs sm:text-sm text-neutral-700 mt-2 max-w-3xl leading-relaxed">
+          Never rely on outdated social media rumors when checking document rules or university quotas. Use these primary Korean government portals, recognized GPA conversion engines, and active international applicant communities to verify every step.
+        </p>
+      </div>
+
+      <!-- Category 1: Official Korean Government & NIIED Portals -->
+      <div class="space-y-3">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider border-b border-ink pb-2">
+          01 // OFFICIAL KOREAN GOVERNMENT &amp; NIIED PORTALS
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener noreferrer" class="group border border-ink bg-white hover:bg-alabaster p-5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>PRIMARY PORTAL</span>
+                <span>STUDYINKOREA.GO.KR &nearr;</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink group-hover:underline">Study in Korea (NIIED Official)</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                The single authoritative source for annual GKS-U and GKS-G Application Guidelines, official forms, Appendix A tables, and university quota spreadsheets.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold uppercase">Open Official Portal &rarr;</span>
+          </a>
+
+          <a href="https://overseas.mofa.go.kr" target="_blank" rel="noopener noreferrer" class="group border border-ink bg-white hover:bg-alabaster p-5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>EMBASSY TRACK</span>
+                <span>OVERSEAS.MOFA.GO.KR &nearr;</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink group-hover:underline">Korean Embassies &amp; Consulates</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                Find your country’s local Korean Embassy (e.g., Rabat, Cairo, New Delhi, Brasília) for country-specific Embassy Track deadlines, interview dates, and local document rules.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold uppercase">Locate Your Embassy &rarr;</span>
+          </a>
+
+          <a href="https://www.academyinfo.go.kr" target="_blank" rel="noopener noreferrer" class="group border border-ink bg-white hover:bg-alabaster p-5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>UNIVERSITY DATA</span>
+                <span>ACADEMYINFO.GO.KR &nearr;</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink group-hover:underline">Higher Education in Korea</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                Official Korean Ministry of Education database showing department-level graduate research output, international student ratios, and faculty statistics.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold uppercase">Inspect Universities &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Category 2: GPA Conversion & Document Authentication -->
+      <div class="space-y-3">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider border-b border-ink pb-2">
+          02 // GPA CONVERSION, EXAMS &amp; APOSTILLE VERIFICATION
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a href="https://www.scholaro.com/gpa-calculator/" target="_blank" rel="noopener noreferrer" class="group border border-ink bg-white hover:bg-alabaster p-5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>GPA CONVERSION</span>
+                <span>SCHOLARO.COM &nearr;</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink group-hover:underline">Scholaro Country GPA Calculator</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                Widely accepted by NIIED and Korean universities to convert /20, /10, German, and UK transcripts onto the 4.0 US scale. Print and have your university stamp the conversion sheet.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold uppercase">Convert Transcript &rarr;</span>
+          </a>
+
+          <a href="https://www.topik.go.kr" target="_blank" rel="noopener noreferrer" class="group border border-ink bg-white hover:bg-alabaster p-5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>LANGUAGE BONUS</span>
+                <span>TOPIK.GO.KR &nearr;</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink group-hover:underline">Official TOPIK Exam Portal</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                Check global test center dates (PBT &amp; IBT), past exam papers, and score verification. Reaching TOPIK Level 3+ unlocks a 10% score bonus in GKS evaluation.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold uppercase">Check TOPIK Schedule &rarr;</span>
+          </a>
+
+          <a href="https://www.hcch.net/en/instruments/conventions/authorities1/?cid=41" target="_blank" rel="noopener noreferrer" class="group border border-ink bg-white hover:bg-alabaster p-5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>LEGALIZATION</span>
+                <span>HCCH.NET &nearr;</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink group-hover:underline">HCCH Hague Apostille Directory</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                Verify your country’s designated Competent Authority for issuing Hague Apostilles (e.g., apostille.ma in Morocco) so you never get turned away at Embassy screening.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold uppercase">Verify Apostille Office &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Category 3: Global Applicant Communities & Peer Feedback -->
+      <div class="space-y-3">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider border-b border-ink pb-2">
+          03 // GLOBAL COMMUNITIES, ESSAY REVIEWS &amp; ALUMNI NETWORKS
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="https://www.reddit.com/r/GKSScholarship/" target="_blank" rel="noopener noreferrer" class="group border border-ink bg-white hover:bg-alabaster p-5 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>GLOBAL FORUM</span>
+                <span>REDDIT // R/GKSSCHOLARSHIP &nearr;</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink group-hover:underline">r/GKSScholarship International Community</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                Active international community where past GKS scholars and current applicants share Embassy interview timelines, R-GKS lab experiences, and country-specific apostille walkthroughs.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold uppercase">Join Discussion &rarr;</span>
+          </a>
+
+          <div class="border border-ink bg-white p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex justify-between items-center font-mono text-[10px] text-muted mb-1.5">
+                <span>RESEARCH DISCOVERY</span>
+                <span>CSRANKINGS.ORG &amp; GOOGLE SCHOLAR</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ink">Finding Korean AI / CS Professors</h3>
+              <p class="text-xs text-neutral-700 mt-2 leading-relaxed">
+                Use <strong>CSRankings.org</strong> (filter by South Korea) and <strong>Google Scholar</strong> to identify professors publishing in your exact niche (NLP, Vision, Security, Systems) before sending your cold inquiry from Section III.
+              </p>
+            </div>
+            <div class="flex gap-4 font-mono text-[11px] font-bold uppercase">
+              <a href="https://csrankings.org/#/index?all&kr" target="_blank" rel="noopener noreferrer" class="underline">CSRankings Korea &nearr;</a>
+              <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="underline">Google Scholar &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-ink mt-16 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-muted">
+      <span>NIIED GKS ADMISSIONS MONOGRAPH // SCHOLARO-CALIBRATED EDITION</span>
+      <span>ALWAYS CROSS-CHECK FINAL DEADLINES ON STUDYINKOREA.GO.KR</span>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. NIIED OFFICIAL 21-BAND APPENDIX A TABLE
+    const APPENDIX_A = [
+      { band: 1,  g40: [3.97, 4.00], g43: [4.26, 4.30], g45: [4.46, 4.50], g50: [4.95, 5.00], pct: 100, lmd: '18.50 – 20.00' },
+      { band: 2,  g40: [3.92, 3.96], g43: [4.22, 4.25], g45: [4.41, 4.45], g50: [4.90, 4.94], pct: 99,  lmd: '17.50 – 18.49' },
+      { band: 3,  g40: [3.88, 3.91], g43: [4.17, 4.21], g45: [4.36, 4.40], g50: [4.84, 4.89], pct: 98,  lmd: '16.50 – 17.49' },
+      { band: 4,  g40: [3.84, 3.87], g43: [4.12, 4.16], g45: [4.31, 4.35], g50: [4.79, 4.83], pct: 97,  lmd: '16.00 – 16.49' },
+      { band: 5,  g40: [3.80, 3.83], g43: [4.08, 4.11], g45: [4.26, 4.30], g50: [4.73, 4.78], pct: 96,  lmd: '15.60 – 15.99' },
+      { band: 6,  g40: [3.75, 3.79], g43: [4.03, 4.07], g45: [4.21, 4.25], g50: [4.68, 4.72], pct: 95,  lmd: '15.20 – 15.59' },
+      { band: 7,  g40: [3.71, 3.74], g43: [3.98, 4.02], g45: [4.16, 4.20], g50: [4.62, 4.67], pct: 94,  lmd: '14.90 – 15.19' },
+      { band: 8,  g40: [3.67, 3.70], g43: [3.93, 3.97], g45: [4.11, 4.15], g50: [4.57, 4.61], pct: 93,  lmd: '14.60 – 14.89' },
+      { band: 9,  g40: [3.62, 3.66], g43: [3.89, 3.92], g45: [4.06, 4.10], g50: [4.51, 4.56], pct: 92,  lmd: '14.30 – 14.59' },
+      { band: 10, g40: [3.58, 3.61], g43: [3.84, 3.88], g45: [4.01, 4.05], g50: [4.45, 4.50], pct: 91,  lmd: '14.15 – 14.29' },
+      { band: 11, g40: [3.49, 3.57], g43: [3.75, 3.83], g45: [3.91, 4.00], g50: [4.34, 4.44], pct: 90,  lmd: '14.00 – 14.14' },
+      { band: 12, g40: [3.41, 3.48], g43: [3.65, 3.74], g45: [3.81, 3.90], g50: [4.23, 4.33], pct: 89,  lmd: '13.65 – 13.99' },
+      { band: 13, g40: [3.32, 3.40], g43: [3.56, 3.64], g45: [3.71, 3.80], g50: [4.12, 4.22], pct: 88,  lmd: '13.30 – 13.64' },
+      { band: 14, g40: [3.24, 3.31], g43: [3.46, 3.55], g45: [3.61, 3.70], g50: [4.01, 4.11], pct: 87,  lmd: '12.95 – 13.29' },
+      { band: 15, g40: [3.15, 3.23], g43: [3.37, 3.45], g45: [3.51, 3.60], g50: [3.90, 4.00], pct: 86,  lmd: '12.60 – 12.94' },
+      { band: 16, g40: [3.07, 3.14], g43: [3.27, 3.36], g45: [3.41, 3.50], g50: [3.79, 3.89], pct: 85,  lmd: '12.30 – 12.59' },
+      { band: 17, g40: [2.98, 3.06], g43: [3.18, 3.26], g45: [3.31, 3.40], g50: [3.68, 3.78], pct: 84,  lmd: '12.00 – 12.29' },
+      { band: 18, g40: [2.90, 2.97], g43: [3.09, 3.17], g45: [3.21, 3.30], g50: [3.57, 3.67], pct: 83,  lmd: '11.75 – 11.99' },
+      { band: 19, g40: [2.81, 2.89], g43: [2.99, 3.08], g45: [3.11, 3.20], g50: [3.45, 3.56], pct: 82,  lmd: '11.50 – 11.74' },
+      { band: 20, g40: [2.72, 2.80], g43: [2.90, 2.98], g45: [3.01, 3.10], g50: [3.34, 3.44], pct: 81,  lmd: '11.25 – 11.49' },
+      { band: 21, g40: [2.64, 2.71], g43: [2.80, 2.89], g45: [2.91, 3.00], g50: [3.23, 3.33], pct: 80,  lmd: '11.00 – 11.24' }
+    ];
+
+    // 2. 180+ NIIED-INVITED COUNTRIES (A = Hague Apostille, C = Korean Consular Confirmation)
+    const COUNTRIES = [
+      ["Afghanistan","C","Std"],["Albania","A","Std"],["Algeria","C","Mod"],["Angola","C","Std"],
+      ["Antigua and Barbuda","A","Std"],["Argentina","A","Mod"],["Armenia","A","Std"],["Australia","A","Mod"],
+      ["Austria","A","Std"],["Azerbaijan","A","Mod"],["Bahamas","A","Std"],["Bahrain","A","Std"],
+      ["Bangladesh","A","High"],["Barbados","A","Std"],["Belarus","A","Std"],["Belgium","A","Std"],
+      ["Belize","A","Std"],["Benin","C","Std"],["Bhutan","C","Std"],["Bolivia","A","Std"],
+      ["Bosnia and Herzegovina","A","Std"],["Botswana","A","Std"],["Brazil","A","High"],["Brunei","A","Std"],
+      ["Bulgaria","A","Std"],["Burkina Faso","C","Std"],["Burundi","A","Std"],["Cabo Verde","A","Std"],
+      ["Cambodia","C","Mod"],["Cameroon","C","Mod"],["Canada","A","Mod"],["Central African Republic","C","Std"],
+      ["Chad","C","Std"],["Chile","A","Mod"],["China","A","High"],["Colombia","A","High"],
+      ["Comoros","C","Std"],["Congo (Republic)","C","Std"],["Costa Rica","A","Std"],["Côte d'Ivoire","C","Mod"],
+      ["Croatia","A","Std"],["Cuba","C","Std"],["Cyprus","A","Std"],["Czech Republic","A","Std"],
+      ["DR Congo","C","Std"],["Denmark","A","Std"],["Djibouti","C","Std"],["Dominica","A","Std"],
+      ["Dominican Republic","A","Std"],["Ecuador","A","Mod"],["Egypt","C","High"],["El Salvador","A","Std"],
+      ["Equatorial Guinea","C","Std"],["Eritrea","C","Std"],["Estonia","A","Std"],["Eswatini","A","Std"],
+      ["Ethiopia","C","High"],["Fiji","A","Std"],["Finland","A","Std"],["France","A","Mod"],
+      ["Gabon","C","Std"],["Gambia","C","Std"],["Georgia","A","Std"],["Germany","A","Mod"],
+      ["Ghana","C","High"],["Greece","A","Std"],["Grenada","A","Std"],["Guatemala","A","Std"],
+      ["Guinea","C","Std"],["Guinea-Bissau","C","Std"],["Guyana","A","Std"],["Haiti","C","Std"],
+      ["Honduras","A","Std"],["Hungary","A","Std"],["Iceland","A","Std"],["India","A","High"],
+      ["Indonesia","A","High"],["Iran","C","Mod"],["Iraq","C","Mod"],["Ireland","A","Std"],
+      ["Israel","A","Std"],["Italy","A","Mod"],["Jamaica","A","Std"],["Japan","A","High"],
+      ["Jordan","C","Mod"],["Kazakhstan","A","High"],["Kenya","C","High"],["Kiribati","C","Std"],
+      ["Kuwait","C","Std"],["Kyrgyzstan","A","High"],["Laos","C","Mod"],["Latvia","A","Std"],
+      ["Lebanon","C","Mod"],["Lesotho","A","Std"],["Liberia","A","Std"],["Libya","C","Std"],
+      ["Lithuania","A","Std"],["Luxembourg","A","Std"],["Madagascar","C","Std"],["Malawi","A","Std"],
+      ["Malaysia","C","High"],["Maldives","C","Std"],["Mali","C","Std"],["Malta","A","Std"],
+      ["Mauritania","C","Std"],["Mauritius","A","Std"],["Mexico","A","High"],["Moldova","A","Std"],
+      ["Mongolia","A","High"],["Montenegro","A","Std"],["Morocco","A","Mod"],["Mozambique","C","Std"],
+      ["Myanmar","C","High"],["Namibia","A","Std"],["Nepal","C","High"],["Netherlands","A","Std"],
+      ["New Zealand","A","Std"],["Nicaragua","A","Std"],["Niger","C","Std"],["Nigeria","C","High"],
+      ["North Macedonia","A","Std"],["Norway","A","Std"],["Oman","A","Std"],["Pakistan","A","High"],
+      ["Palau","A","Std"],["Palestine","C","Mod"],["Panama","A","Std"],["Papua New Guinea","C","Std"],
+      ["Paraguay","A","Std"],["Peru","A","Mod"],["Philippines","A","High"],["Poland","A","Mod"],
+      ["Portugal","A","Std"],["Qatar","C","Std"],["Romania","A","Std"],["Russia","A","High"],
+      ["Rwanda","A","Mod"],["Saint Lucia","A","Std"],["Samoa","A","Std"],["Saudi Arabia","A","Mod"],
+      ["Senegal","A","Mod"],["Serbia","A","Std"],["Seychelles","A","Std"],["Sierra Leone","C","Std"],
+      ["Singapore","A","Mod"],["Slovakia","A","Std"],["Slovenia","A","Std"],["Solomon Islands","C","Std"],
+      ["Somalia","C","Std"],["South Africa","A","Mod"],["Spain","A","Mod"],["Sri Lanka","C","High"],
+      ["Sudan","C","Std"],["Suriname","A","Std"],["Sweden","A","Std"],["Switzerland","A","Std"],
+      ["Syria","C","Std"],["Taiwan","C","High"],["Tajikistan","A","Mod"],["Tanzania","C","Mod"],
+      ["Thailand","C","High"],["Timor-Leste","C","Std"],["Togo","C","Std"],["Tonga","A","Std"],
+      ["Trinidad and Tobago","A","Std"],["Tunisia","A","Mod"],["Turkey","A","High"],["Turkmenistan","C","Std"],
+      ["Uganda","C","Mod"],["Ukraine","A","Mod"],["United Arab Emirates","C","Std"],["United Kingdom","A","Mod"],
+      ["United States","A","High"],["Uruguay","A","Std"],["Uzbekistan","A","High"],["Vanuatu","A","Std"],
+      ["Venezuela","A","Std"],["Vietnam","C","High"],["Yemen","C","Std"],["Zambia","C","Std"],
+      ["Zimbabwe","C","Std"]
+    ];
+
+    // 3. KOREAN UNIVERSITIES (TYPE A VS TYPE B)
+    const UNIVERSITIES = [
+      { name: "KAIST (Korea Advanced Institute of Science & Tech)", type: "Type B", city: "Daejeon (Regional)", note: "Top AI/CS institute; outside Seoul so it counts as Type B / R-GKS in Embassy Slot 3." },
+      { name: "POSTECH (Pohang Univ. of Science & Tech)", type: "Type B", city: "Pohang (Regional)", note: "Elite STEM research labs; Type B regional classification gives strong R-GKS leverage." },
+      { name: "UNIST (Ulsan National Institute of Science & Tech)", type: "Type B", city: "Ulsan (Regional)", note: "100% English-taught STEM environment; high-funding AI and engineering labs." },
+      { name: "Kyungpook National University (KNU)", type: "Type B", city: "Daegu (Regional)", note: "Flagship regional national university with large R-GKS engineering & CS quotas." },
+      { name: "Pusan National University (PNU)", type: "Type B", city: "Busan (Regional)", note: "Major port-city national university; balanced competitiveness for STEM and Business." },
+      { name: "Chonnam National University (CNU)", type: "Type B", city: "Gwangju (Regional)", note: "Strong AI Convergence graduate school with accessible admission ratios." },
+      { name: "Seoul National University (SNU)", type: "Type A", city: "Seoul (Capital)", note: "Most selective institution in Korea; requires near-Tier 1 GPA and clear research fit." },
+      { name: "Yonsei University", type: "Type A", city: "Seoul (Capital)", note: "Renowned CS & UIC English-track programs; pair with a strong Type B choice." },
+      { name: "Korea University", type: "Type A", city: "Seoul (Capital)", note: "Top AI & Data Science graduate school; contacting a lab professor helps significantly." },
+      { name: "Sungkyunkwan University (SKKU)", type: "Type A", city: "Seoul / Suwon", note: "Samsung-backed AI & Software laboratories; classified as Type A by NIIED." },
+      { name: "Hanyang University", type: "Type A", city: "Seoul (Capital)", note: "Industry-connected engineering powerhouse; strong applied CS and robotics labs." },
+      { name: "Kyung Hee University", type: "Type A", city: "Seoul / Suwon", note: "Active Software Convergence & AI labs; counts as Type A in Embassy choices 1–2." }
+    ];
+
+    let activeBandNumber = 14;
+    let activeUnivFilter = 'ALL';
+    let cachedSummary = '';
+
+    // ==================== NAVIGATION ====================
+    function switchTab(id) {
+      ['audit', 'appendix', 'strategy', 'resources'].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === id) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider border-r border-ink bg-ink text-white whitespace-nowrap transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider border-r border-ink bg-alabaster text-ink hover:bg-white whitespace-nowrap transition';
+        }
+      });
+    }
+
+    // ==================== COUNTRIES ====================
+    function populateCountries(query = '') {
+      const select = document.getElementById('inp-country');
+      const prev = select.value || 'Morocco';
+      const q = query.trim().toLowerCase();
+      const filtered = COUNTRIES.filter(c => c[0].toLowerCase().includes(q));
+
+      select.innerHTML = filtered.map(c => `<option value="${c[0]}">${c[0]}</option>`).join('');
+      if (filtered.some(c => c[0] === prev)) {
+        select.value = prev;
+      } else if (filtered.length > 0) {
+        select.value = filtered[0][0];
+      }
+    }
+
+    function filterCountryDropdown() {
+      populateCountries(document.getElementById('inp-country-filter').value);
+      runAudit();
+    }
+
+    // ==================== SCHOLARO -> NIIED APPENDIX A CONVERTER ====================
+    function handleScaleChange() {
+      const scale = document.getElementById('inp-scale').value;
+      const numBox = document.getElementById('box-numeric-grade');
+      const ukBox = document.getElementById('box-uk-grade');
+      const inp = document.getElementById('inp-grade');
+      const hint = document.getElementById('lbl-scale-hint');
+
+      if (scale === 'uk') {
+        numBox.classList.add('hidden');
+        ukBox.classList.remove('hidden');
+      } else {
+        numBox.classList.remove('hidden');
+        ukBox.classList.add('hidden');
+
+        const defaults = {
+          '20':     { min: 0, max: 20,  val: 13.20, hint: '0.00 – 20.00 (11.0+ clears floor via Scholaro)' },
+          '10':     { min: 0, max: 10,  val: 7.80,  hint: '0.00 – 10.00 (7.0+ clears floor via Scholaro)' },
+          '4.0':    { min: 0, max: 4.0, val: 3.35,  hint: '0.00 – 4.00 (Floor 2.64)' },
+          '4.3':    { min: 0, max: 4.3, val: 3.55,  hint: '0.00 – 4.30 (Floor 2.80)' },
+          '4.5':    { min: 0, max: 4.5, val: 3.70,  hint: '0.00 – 4.50 (Floor 2.91)' },
+          '5.0':    { min: 0, max: 5.0, val: 4.05,  hint: '0.00 – 5.00 (Floor 3.23)' },
+          '100':    { min: 0, max: 100, val: 85.0,  hint: '0.00 – 100.0 (Floor 80.0)' },
+          'german': { min: 1, max: 5,   val: 2.20,  hint: '1.00 Best – 5.00 Fail (<= 2.70 clears floor)' }
+        };
+        const d = defaults[scale];
+        inp.min = d.min;
+        inp.max = d.max;
+        inp.value = d.val;
+        hint.textContent = d.hint;
+      }
+      runAudit();
+    }
+
+    function convertToScholaroAndNiied(scale, rawVal, ukGpa) {
+      let gpa40 = 0;
+      let mention = 'Standard';
+      let note = '';
+
+      if (scale === 'uk') {
+        gpa40 = parseFloat(ukGpa) || 3.50;
+        mention = gpa40 >= 3.85 ? 'First-Class (1st)' : gpa40 >= 3.30 ? 'Upper Second (2:1)' : gpa40 >= 2.64 ? 'Lower Second (2:2)' : 'Third-Class';
+        note = 'UK Honours converted via Scholaro/WES 4.0 equivalency before matching NIIED Appendix A.';
+      } else {
+        const v = parseFloat(rawVal) || 0;
+
+        if (scale === '20') {
+          // Authentic French / Moroccan LMD -> Scholaro 4.0 piecewise mapping
+          if (v >= 16.0) {
+            gpa40 = 3.85 + Math.min(4.0, (v - 16.0) / 4.0) * 0.15;
+            mention = 'Très Bien';
+          } else if (v >= 14.0) {
+            gpa40 = 3.50 + ((v - 14.0) / 2.0) * 0.34;
+            mention = 'Bien';
+          } else if (v >= 12.0) {
+            gpa40 = 3.00 + ((v - 12.0) / 2.0) * 0.49;
+            mention = 'Assez Bien';
+          } else if (v >= 11.0) {
+            gpa40 = 2.65 + ((v - 11.0) / 1.0) * 0.34;
+            mention = 'Passable (Upper)';
+          } else if (v >= 10.0) {
+            gpa40 = 2.00 + ((v - 10.0) / 1.0) * 0.63;
+            mention = 'Passable';
+          } else {
+            gpa40 = Math.max(0, (v / 10.0) * 2.0);
+            mention = 'Ajourné';
+          }
+          note = `French/Moroccan /20 scale (${v.toFixed(2)}/20 — Mention ${mention}) maps via Scholaro/WES to ${gpa40.toFixed(2)}/4.0, which is then evaluated on NIIED Appendix A.`;
+        } else if (scale === '10') {
+          // 10-point CGPA (India / Spain / Netherlands / Vietnam) -> Scholaro 4.0
+          if (v >= 8.5) {
+            gpa40 = 3.70 + Math.min(1.5, v - 8.5) * 0.20;
+            mention = 'Distinction';
+          } else if (v >= 7.5) {
+            gpa40 = 3.20 + (v - 7.5) * 0.49;
+            mention = 'First Division';
+          } else if (v >= 6.5) {
+            gpa40 = 2.65 + (v - 6.5) * 0.54;
+            mention = 'Second Division+';
+          } else {
+            gpa40 = Math.max(0, (v / 6.5) * 2.63);
+            mention = 'Below Floor';
+          }
+          note = `10-point CGPA (${v.toFixed(2)}/10) converted via Scholaro/WES to ${gpa40.toFixed(2)}/4.0 before mapping to NIIED Appendix A.`;
+        } else if (scale === 'german') {
+          // German inverted scale (1.0 best, 4.0 pass, 5.0 fail)
+          if (v <= 1.0) gpa40 = 4.00;
+          else if (v <= 1.5) gpa40 = 3.70 + ((1.5 - v) / 0.5) * 0.30;
+          else if (v <= 2.5) gpa40 = 2.90 + ((2.5 - v) / 1.0) * 0.79;
+          else if (v <= 3.0) gpa40 = 2.40 + ((3.0 - v) / 0.5) * 0.49;
+          else gpa40 = Math.max(0, 2.00 - (v - 3.0));
+          mention = v <= 1.5 ? 'Sehr Gut' : v <= 2.5 ? 'Gut' : v <= 3.5 ? 'Befriedigend' : 'Ausreichend';
+          note = `German inverted grade (${v.toFixed(2)} — ${mention}) converted via Modified Bavarian / Scholaro formula to ${gpa40.toFixed(2)}/4.0.`;
+        } else {
+          // Direct NIIED Appendix A scales: 4.0, 4.3, 4.5, 5.0, 100
+          const keyMap = { '4.0': 'g40', '4.3': 'g43', '4.5': 'g45', '5.0': 'g50' };
+          if (scale === '100') {
+            if (v < 80) {
+              return { gpa40: (v / 80) * 2.63, bandObj: null, niiedPct: v, mention: 'Below 80%', note: 'Direct 100-point NIIED scale: minimum 80.0% required unless Top 20% rank is certified.' };
+            }
+            const clamped = Math.min(100, Math.round(v));
+            const bObj = APPENDIX_A.find(r => r.pct === clamped) || APPENDIX_A[0];
+            return { gpa40: bObj.g40[1], bandObj: bObj, niiedPct: bObj.pct, mention: `Band #${bObj.band}`, note: 'Direct NIIED 100-point percentage scale.' };
+          } else {
+            const k = keyMap[scale];
+            const floor = APPENDIX_A[20][k][0];
+            if (v < floor) {
+              return { gpa40: (v / floor) * 2.63, bandObj: null, niiedPct: Math.round((v / floor) * 79), mention: 'Below Floor', note: `Direct NIIED ${scale} scale: minimum ${floor} required.` };
+            }
+            for (const row of APPENDIX_A) {
+              if (v >= row[k][0]) {
+                return { gpa40: row.g40[1], bandObj: row, niiedPct: row.pct, mention: `Band #${row.band}`, note: `Direct NIIED ${scale} scale matched to Appendix A Band #${row.band}.` };
+              }
+            }
+          }
+        }
+      }
+
+      // Map Scholaro 4.0 GPA onto NIIED Appendix A
+      if (gpa40 < 2.64) {
+        return {
+          gpa40,
+          bandObj: null,
+          niiedPct: Math.round((gpa40 / 2.64) * 79),
+          mention,
+          note
+        };
+      }
+
+      for (const row of APPENDIX_A) {
+        if (gpa40 >= row.g40[0]) {
+          return { gpa40, bandObj: row, niiedPct: row.pct, mention, note };
+        }
+      }
+      return { gpa40: 4.0, bandObj: APPENDIX_A[0], niiedPct: 100, mention, note };
+    }
+
+    // ==================== MAIN DIAGNOSTIC ENGINE ====================
+    function runAudit() {
+      const nameRaw = document.getElementById('inp-name').value.trim();
+      const applicantName = nameRaw || 'Prospective Scholar';
+      const stage = document.getElementById('inp-stage').value;
+      const degree = document.getElementById('inp-degree').value;
+      const field = document.getElementById('inp-field').value;
+      const countryName = document.getElementById('inp-country').value || 'Morocco';
+      const countryMeta = COUNTRIES.find(c => c[0] === countryName) || ['Morocco', 'A', 'Mod'];
+
+      const fieldShort = {
+        stem: 'STEM / CS & AI',
+        social: 'SOCIAL SCIENCES / BIZ',
+        humanities: 'HUMANITIES / KOREAN',
+        arts: 'ARTS / DESIGN'
+      }[field];
+
+      // Update Masthead
+      document.getElementById('masthead-applicant-name').textContent = applicantName;
+      document.getElementById('masthead-applicant-meta').textContent = `${degree} • ${fieldShort} • ${countryName.toUpperCase()}`;
+      document.getElementById('dossier-code').textContent = `${degree} // ${fieldShort}`;
+
+      // Country Authentication
+      const isApostille = countryMeta[1] === 'A';
+      document.getElementById('out-auth-mode').textContent = isApostille ? 'HAGUE APOSTILLE' : 'CONSULAR CONFIRMATION';
+      document.getElementById('out-quota-mode').textContent =
+        countryMeta[2] === 'High' ? 'HIGH COMPETITION' : countryMeta[2] === 'Mod' ? 'MODERATE POOL' : 'STANDARD POOL';
+      document.getElementById('out-auth-note').textContent = isApostille
+        ? `${countryName} is a Hague Apostille member: apostille transcripts, diploma & birth/citizenship certificates.`
+        : `${countryName} requires Korean Embassy/Consular authentication on academic & citizenship documents.`;
+
+      // GPA Conversion
+      const scale = document.getElementById('inp-scale').value;
+      const rawGrade = document.getElementById('inp-grade').value;
+      const ukVal = document.getElementById('inp-uk').value;
+      const top20 = document.getElementById('inp-top20').checked;
+
+      const conv = convertToScholaroAndNiied(scale, rawGrade, ukVal);
+      const isEligible = conv.bandObj !== null || top20;
+
+      document.getElementById('res-40-gpa').textContent = `${conv.gpa40.toFixed(2)} / 4.0`;
+      document.getElementById('res-niied-band').textContent = conv.bandObj ? `Band #${conv.bandObj.band}` : 'Below #21';
+      document.getElementById('res-niied-pct').textContent = `${conv.niiedPct}%`;
+      document.getElementById('res-mention').textContent = conv.mention;
+      document.getElementById('res-conversion-note').textContent = conv.note;
+
+      const gatePill = document.getElementById('academic-gate-pill');
+      if (conv.bandObj) {
+        gatePill.textContent = `ELIGIBLE // ${conv.niiedPct}% NIIED`;
+        gatePill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 bg-ink text-white';
+        activeBandNumber = conv.bandObj.band;
+      } else if (top20) {
+        gatePill.textContent = 'ELIGIBLE // TOP 20% RANK';
+        gatePill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 border border-ink bg-white text-ink';
+        activeBandNumber = 21;
+      } else {
+        gatePill.textContent = 'BELOW 2.64 FLOOR';
+        gatePill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 border border-ink bg-alabaster text-ink';
+        activeBandNumber = 21;
+      }
+      renderAppendixTable();
+
+      // Pillar Scoring
+      const topik = parseInt(document.getElementById('inp-topik').value, 10);
+      const eng = document.getElementById('inp-eng').value;
+      const slots = parseInt(document.getElementById('inp-slots').value, 10);
+      const hasPort = document.getElementById('chk-portfolio').checked;
+      const hasVol = document.getElementById('chk-volunteer').checked;
+      const hasAdv = document.getElementById('chk-advisor').checked;
+      const openTypeB = document.getElementById('chk-typeb').checked;
+
+      document.getElementById('out-slots-label').textContent = `${slots} / 5 SLOTS`;
+
+      // Pillar 1: Academics (0–35)
+      let p1 = 0;
+      if (!isEligible) {
+        p1 = Math.round((conv.gpa40 / 2.64) * 14);
+      } else {
+        const effPct = Math.max(80, conv.niiedPct);
+        p1 = Math.min(35, Math.round(20 + ((effPct - 80) / 20) * 15));
+      }
+
+      // Pillar 2: Languages (0–25)
+      const tMap = [0, 3, 6, 11, 14, 16, 17];
+      const eMap = { none: 0, moi: 3, mid: 6, high: 8 };
+      const p2 = Math.min(25, (tMap[topik] || 0) + (eMap[eng] || 0));
+
+      // Pillar 3: 5-Slot Evidence & Portfolio (0–25)
+      let p3 = slots * 2.4;
+      if (hasPort) p3 += 5;
+      if (hasVol) p3 += 4;
+      if (hasAdv) p3 += (degree === 'GKS-G' ? 4 : 1.5);
+      p3 = Math.min(25, Math.round(p3));
+
+      // Pillar 4: Strategy & Priority Fit (0–15)
+      let p4 = 5;
+      if (field === 'stem') p4 += 5;
+      if (openTypeB) p4 += 5;
+      p4 = Math.min(15, p4);
+
+      const total = Math.min(100, p1 + p2 + p3 + p4);
+
+      document.getElementById('out-total-score').textContent = total;
+      document.getElementById('p-txt-1').textContent = `${p1}/35`;
+      document.getElementById('p-txt-2').textContent = `${p2}/25`;
+      document.getElementById('p-txt-3').textContent = `${p3}/25`;
+      document.getElementById('p-txt-4').textContent = `${p4}/15`;
+
+      document.getElementById('p-bar-1').style.width = `${(p1 / 35) * 100}%`;
+      document.getElementById('p-bar-2').style.width = `${(p2 / 25) * 100}%`;
+      document.getElementById('p-bar-3').style.width = `${(p3 / 25) * 100}%`;
+      document.getElementById('p-bar-4').style.width = `${(p4 / 15) * 100}%`;
+
+      const stageText = {
+        early: 'EARLY UNDERGRAD RUNWAY',
+        final: 'FINAL-YEAR / PFE WINDOW',
+        graduated: 'IMMEDIATE APPLICATION CYCLE'
+      }[stage];
+      document.getElementById('out-stage-tag').textContent = stageText;
+
+      const badge = document.getElementById('out-tier-badge');
+      const summary = document.getElementById('out-personal-summary');
+
+      if (!isEligible) {
+        badge.textContent = 'INELIGIBLE // GPA FLOOR';
+        badge.className = 'inline-block font-mono text-[11px] font-bold px-2.5 py-1 border border-ink bg-white text-ink';
+        summary.textContent = `${applicantName}, your current conversion (${conv.gpa40.toFixed(2)}/4.0) sits below NIIED's 2.64/4.0 threshold. Do not submit until you either raise upcoming semester grades or secure a registrar-stamped Top 20% Class Rank certificate.`;
+      } else if (total >= 82) {
+        badge.textContent = 'HIGHLY COMPETITIVE';
+        badge.className = 'inline-block font-mono text-[11px] font-bold px-2.5 py-1 border border-ink bg-ink text-white';
+        summary.textContent = `${applicantName}, you hold a standout international profile for ${countryName}. Your Scholaro-converted GPA (${conv.gpa40.toFixed(2)}/4.0 = ${conv.niiedPct}% NIIED) combined with strong language and portfolio credentials puts both Type A and Type B universities within reach.`;
+      } else if (total >= 64) {
+        badge.textContent = 'COMPETITIVE // BUILDABLE';
+        badge.className = 'inline-block font-mono text-[11px] font-bold px-2.5 py-1 border border-ink bg-alabaster text-ink';
+        summary.textContent = `${applicantName}, your grades (${conv.gpa40.toFixed(2)}/4.0 = ${conv.niiedPct}% NIIED) clear NIIED's floor cleanly. ${
+          stage === 'early'
+            ? 'Because you are still in early undergrad, locking in TOPIK Level 3+ and filling all 5 supporting award slots will push you into the top tier.'
+            : 'Targeting Type B / R-GKS universities and sharpening your 5-slot evidence will maximize your selection odds.'
+        }`;
+      } else {
+        badge.textContent = 'BORDERLINE // NEEDS LIFT';
+        badge.className = 'inline-block font-mono text-[11px] font-bold px-2.5 py-1 border border-ink bg-white text-ink';
+        summary.textContent = `${applicantName}, while you pass minimum academic eligibility, competing from ${countryName} with low language credentials and empty supporting slots carries high rejection risk. Follow the remediation steps below.`;
+      }
+
+      // Track Strategy
+      const trTitle = document.getElementById('out-track-title');
+      const trDesc = document.getElementById('out-track-desc');
+
+      if (!isEligible) {
+        trTitle.textContent = 'Pause Submission & Execute Academic Recovery';
+        trDesc.textContent = 'Focus 100% on raising your cumulative average above 2.64/4.0 (e.g., >= 11.2/20) or obtaining a Top 20% cohort rank letter.';
+      } else if (degree === 'GKS-G' && hasAdv && field === 'stem') {
+        trTitle.textContent = 'University Track (R-GKS or General) — Advisor-Backed';
+        trDesc.textContent = 'Direct departmental review with a supportive Korean lab advisor bypasses Embassy pool bottlenecks.';
+      } else if (openTypeB && field === 'stem') {
+        trTitle.textContent = 'Embassy Track (R-GKS Option) or Type B Regional Track';
+        trDesc.textContent = 'Applying to Type B science & national universities (KAIST, POSTECH, UNIST, KNU, PNU) unlocks dedicated STEM quotas.';
+      } else {
+        trTitle.textContent = 'Embassy Track (2 Type A + 1 Mandatory Type B)';
+        trDesc.textContent = 'Distribute risk across 3 choices—remember Choice #3 must strictly be a Type B regional institution.';
+      }
+
+      // Tailored Action & Recovery Plan
+      const actions = [];
+
+      if (!isEligible) {
+        actions.push({
+          code: '01 / FLOOR FIX',
+          body: `Your grade converts to ${conv.gpa40.toFixed(2)}/4.0 (need 2.64/4.0). Raise your average in remaining semesters OR obtain an official university-stamped Top 20% Class Rank certificate.`
+        });
+      } else if (conv.niiedPct < 88) {
+        actions.push({
+          code: '01 / GPA LIFT',
+          body: `At ${conv.gpa40.toFixed(2)}/4.0 (${conv.niiedPct}% NIIED), prioritize high scores in core major courses to push into Band #10+ (91%+), and attach a university-stamped Scholaro conversion sheet.`
+        });
+      }
+
+      if (topik < 3) {
+        actions.push({
+          code: '02 / +10% TOPIK',
+          body: 'Pass TOPIK II Level 3 or 4 before applying. NIIED grants a statutory +10% bonus score for TOPIK 3+, which frequently decides close Embassy interviews.'
+        });
+      }
+
+      if (eng === 'none' || eng === 'moi') {
+        actions.push({
+          code: '03 / ENGLISH TEST',
+          body: 'Upgrade from an MOI letter to an official IELTS (6.5+) or TOEFL iBT (85+) score—especially critical for English-taught STEM/AI labs.'
+        });
+      }
+
+      if (slots < 5) {
+        actions.push({
+          code: `04 / +${5 - slots} AWARD SLOTS`,
+          body: `Fill your remaining ${5 - slots} NIIED supporting document slot(s) with high-signal proof (verified IBM/Cisco tech certs, hackathon awards, or official language certificates).`
+        });
+      }
+
+      if (degree === 'GKS-G' && !hasAdv) {
+        actions.push({
+          code: '05 / LAB CONTACT',
+          body: 'Use Section III to email 5–8 Korean professors whose papers align with your research—attach a 1-page CV and GitHub/portfolio link.'
+        });
+      }
+
+      if (!hasPort || !hasVol) {
+        actions.push({
+          code: '06 / PROOF OF WORK',
+          body: 'Document concrete projects (GitHub repositories, live builds) and obtain signed certificates for community volunteering or technical leadership.'
+        });
+      }
+
+      if (actions.length === 0) {
+        actions.push({
+          code: 'READY TO POLISH',
+          body: `${applicantName}, every core pillar is strong. Focus on tailoring your Personal Statement and Study Plan to specific Korean labs and preparing authenticated documents early.`
+        });
+      }
+
+      document.getElementById('out-fix-count').textContent = `${actions.length} STEPS`;
+      document.getElementById('out-action-plan').innerHTML = actions.map(a => `
+        <div class="border border-ink bg-alabaster p-3">
+          <span class="font-mono text-[10px] font-bold bg-ink text-white px-1.5 py-0.5 mr-1.5">${a.code}</span>
+          <span class="text-neutral-800">${a.body}</span>
+        </div>
+      `).join('');
+
+      cachedSummary = [
+        `NIIED GKS CANDIDACY DOSSIER — ${applicantName.toUpperCase()}`,
+        `Track: ${degree} | Field: ${fieldShort} | Country: ${countryName} (${isApostille ? 'Apostille' : 'Consular'})`,
+        `Scholaro 4.0 Equiv: ${conv.gpa40.toFixed(2)}/4.0 -> NIIED Appendix A: ${conv.niiedPct}% (${conv.bandObj ? 'Band #' + conv.bandObj.band : 'Below Floor'})`,
+        `Readiness Index: ${total}/100 (${badge.textContent})`,
+        `Recommended Strategy: ${trTitle.textContent}`,
+        `Action Plan:`,
+        ...actions.map(x => `- [${x.code}] ${x.body}`)
+      ].join('\n');
+
+      updateColdEmail();
+    }
+
+    function copySummaryText() {
+      const ta = document.createElement('textarea');
+      ta.value = cachedSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const btn = document.getElementById('btn-copy-summary');
+      btn.textContent = 'Copied Dossier Summary';
+      setTimeout(() => {
+        btn.textContent = 'Copy Personalized Dossier Summary';
+      }, 2000);
+    }
+
+    // ==================== APPENDIX A TABLE ====================
+    function renderAppendixTable() {
+      const tbody = document.getElementById('tbody-appendix');
+      tbody.innerHTML = APPENDIX_A.map(r => {
+        const active = r.band === activeBandNumber;
+        return `
+          <tr class="${active ? 'bg-ink text-white font-bold' : 'bg-white text-ink hover:bg-alabaster'}">
+            <td class="p-3">#${String(r.band).padStart(2, '0')}</td>
+            <td class="p-3">${r.g40[0].toFixed(2)} – ${r.g40[1].toFixed(2)}</td>
+            <td class="p-3">${r.g43[0].toFixed(2)} – ${r.g43[1].toFixed(2)}</td>
+            <td class="p-3">${r.g45[0].toFixed(2)} – ${r.g45[1].toFixed(2)}</td>
+            <td class="p-3">${r.g50[0].toFixed(2)} – ${r.g50[1].toFixed(2)}</td>
+            <td class="p-3">${r.pct}%</td>
+            <td class="p-3">${r.lmd} / 20</td>
+            <td class="p-3">${r.band === 21 ? 'MINIMUM FLOOR' : active ? 'YOUR BAND' : 'ELIGIBLE'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== UNIVERSITIES & COLD EMAIL ====================
+    function setUnivFilter(f) {
+      activeUnivFilter = f;
+      ['ALL', 'Type A', 'Type B'].forEach(k => {
+        const b = document.getElementById(`uf-${k}`);
+        b.className = k === f
+          ? 'px-3.5 py-2 font-mono text-xs font-bold border border-ink bg-ink text-white'
+          : 'px-3.5 py-2 font-mono text-xs font-bold border border-ink bg-white text-ink hover:bg-alabaster';
+      });
+      renderUniversities();
+    }
+
+    function renderUniversities() {
+      const grid = document.getElementById('grid-universities');
+      const list = activeUnivFilter === 'ALL' ? UNIVERSITIES : UNIVERSITIES.filter(u => u.type === activeUnivFilter);
+      grid.innerHTML = list.map(u => `
+        <article class="border border-ink bg-white p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 ${
+                u.type === 'Type B' ? 'bg-ink text-white' : 'border border-ink bg-alabaster text-ink'
+              }">${u.type}</span>
+              <span class="font-mono text-[10px] text-muted">${u.city}</span>
+            </div>
+            <h3 class="font-serif text-xl text-ink leading-snug">${u.name}</h3>
+            <p class="text-xs text-neutral-700 mt-2 leading-relaxed">${u.note}</p>
+          </div>
+          <div class="pt-2 border-t border-rule font-mono text-[10px] text-muted flex justify-between">
+            <span>EMBASSY RULE</span>
+            <span>${u.type === 'Type B' ? 'VALID FOR SLOT 3' : 'SLOTS 1–2 ONLY'}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function updateColdEmail() {
+      const name = document.getElementById('inp-name').value.trim() || 'Prospective Scholar';
+      const country = document.getElementById('inp-country').value || 'Morocco';
+      const prof = document.getElementById('mail-prof').value.trim();
+      const topic = document.getElementById('mail-topic').value.trim();
+      const highlights = document.getElementById('mail-highlights').value.trim();
+
+      document.getElementById('mail-body').value = [
+        `Subject: Prospective GKS-G Graduate Applicant — Research Inquiry in ${topic}`,
+        ``,
+        `Dear ${prof},`,
+        ``,
+        `I hope this message finds you well. My name is ${name} from ${country}, and I am preparing to apply for the Global Korea Scholarship (GKS-G) to pursue a Master's degree in Computer Science and Artificial Intelligence.`,
+        ``,
+        `I have been following your laboratory's research in ${topic}, which aligns closely with my academic and technical background (${highlights}). I would be honored to contribute to your ongoing research under your supervision.`,
+        ``,
+        `I have attached my Curriculum Vitae, academic transcript, and links to my technical portfolio for your consideration. Would your laboratory have openings for a GKS-G graduate student in the upcoming intake?`,
+        ``,
+        `Thank you very much for your time and consideration.`,
+        ``,
+        `Sincerely,`,
+        `${name} (${country})`
+      ].join('\n');
+    }
+
+    function copyColdEmail() {
+      const el = document.getElementById('mail-body');
+      el.select();
+      document.execCommand('copy');
+      const btn = document.getElementById('btn-copy-mail');
+      btn.textContent = 'Email Copied';
+      setTimeout(() => {
+        btn.textContent = 'Copy Email Draft';
+      }, 2000);
+    }
+
+    // ==================== SAMPLE PRESET ====================
+    function loadMoroccanSample() {
+      document.getElementById('inp-name').value = 'Safaa B.';
+      document.getElementById('inp-stage').value = 'early';
+      document.getElementById('inp-degree').value = 'GKS-G';
+      document.getElementById('inp-field').value = 'stem';
+      document.getElementById('inp-country-filter').value = '';
+      populateCountries();
+      document.getElementById('inp-country').value = 'Morocco';
+      document.getElementById('inp-scale').value = '20';
+      handleScaleChange();
+      document.getElementById('inp-grade').value = '13.40';
+      document.getElementById('inp-top20').checked = false;
+      document.getElementById('inp-topik').value = '2';
+      document.getElementById('inp-eng').value = 'high';
+      document.getElementById('inp-slots').value = '3';
+      document.getElementById('chk-portfolio').checked = true;
+      document.getElementById('chk-volunteer').checked = true;
+      document.getElementById('chk-advisor').checked = false;
+      document.getElementById('chk-typeb').checked = true;
+      runAudit();
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      populateCountries();
+      document.getElementById('inp-country').value = 'Morocco';
+      renderAppendixTable();
+      renderUniversities();
+      runAudit();
+    });
+  </script>
+</body>
+</html>
+   
